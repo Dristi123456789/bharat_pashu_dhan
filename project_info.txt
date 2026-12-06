@@ -1,0 +1,12 @@
+Project Name: Bharat Pashudhan
+
+Description:
+Bharat Pashudhan is a machine learning based
+project for identifying cattle and buffalo breeds.
+
+Technology Used:
+Python, CNN, Streamlit
+
+Purpose:
+To demonstrate breed identification using
+a trained machine learning model.
