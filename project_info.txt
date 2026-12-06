@@ -10,3 +10,7 @@ Python, CNN, Streamlit
 Purpose:
 To demonstrate breed identification using
 a trained machine learning model.
+
+New Feature:
+Cattle and buffalo breed identification
+using machine learning.
