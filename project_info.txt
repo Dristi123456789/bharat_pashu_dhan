@@ -14,3 +14,8 @@ a trained machine learning model.
 New Feature:
 Cattle and buffalo breed identification
 using machine learning.
+
+
+
+Feature Branch Update:
+This feature demonstrates Git branching and merging.
