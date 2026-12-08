@@ -1,3 +1,4 @@
+
 import streamlit as st
 import time
 import os
@@ -7,14 +8,26 @@ from streamlit_lottie import st_lottie
 import json
 from PIL import Image
 import io
+from dotenv import load_dotenv
+from pathlib import Path
+
+# Locate the .env file
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
+
+# Get Groq API key
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+# Initialize Groq client
+if not GROQ_API_KEY:
+    st.error("Groq API key not found. Please check your .env file.")
+    st.stop()
+
+groq_client = Groq(api_key=GROQ_API_KEY)
 
 # Model imports
 import torch
 from model_utils import load_model, predict_breed
-
-# Gemini API key — works with all key formats including AQ. keys
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "***REMOVED***")
-groq_client = Groq(api_key=GROQ_API_KEY)
 
 # Load model once (at module level)
 model, device = load_model("breed_model.pth", num_classes=5)
@@ -23,7 +36,7 @@ model, device = load_model("breed_model.pth", num_classes=5)
 @st.cache_data(show_spinner=False)
 def ask_groq(question, system_prompt):
     response = groq_client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": question}
