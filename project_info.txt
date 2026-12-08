@@ -15,7 +15,12 @@ New Feature:
 Cattle and buffalo breed identification
 using machine learning.
 
+<<<<<<< Updated upstream
 
 
 Feature Branch Update:
 This feature demonstrates Git branching and merging.
+=======
+This change is made to demonstrate Git stash operation.
+>>>>>>> Stashed changes
+Testing Git stash pop operation for Experiment 3.
